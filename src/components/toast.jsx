@@ -1,20 +1,20 @@
 import React from "react";
 
-export function Toast() {
+export function Toast({ msg }) {
   const [visible, setVisible] = React.useState(false); // To hide banner or make it visible
   React.useEffect(() => {
-    const interval = setInterval(() => {
+    if (msg) {
       setVisible(true);
-      setTimeout(() => setVisible(false), 5000); // Hide after 5 seconds
-    }, 15000);
-    return () => clearInterval(interval);
-  }, []);
+      const t = setTimeout(() => setVisible(false), 5000);
+      return () => clearTimeout(t);
+    }
+  }, [msg]);
 
   return (
     <div
       className={`fixed bottom-4 right-4 bg-emerald-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-2 animate-fade-in ${visible ? "opacity-100" : "opacity-0"}`}
     >
-      <span>[User] has completed a quiz! 🎉</span>
+      <span>{msg} has completed a quiz! 🎉</span>
     </div>
   );
 }
