@@ -15,7 +15,7 @@ import { TakeQuiz } from "./take-quiz/take-quiz";
 import { Login } from "./login/login";
 import { Toast } from "./components/toast";
 import { Button } from "react-bootstrap";
-import { FinishedQuizNotifier } from "./components/quizFinishedNotifier";
+import { FinishedQuizNotifier } from "./components/toastNotifer";
 
 function Header() {
   const [isOpen, setIsOpen] = React.useState(false);
