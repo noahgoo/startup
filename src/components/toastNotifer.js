@@ -1,5 +1,4 @@
 class FinishedQuizNotifier {
-  events = [];
   handlers = [];
 
   constructor() {
@@ -12,7 +11,7 @@ class FinishedQuizNotifier {
     // receive
     this.socket.onmessage = async (msg) => {
       try {
-        const event = JSON.parse(await msg.data.text());
+        const event = JSON.parse(msg.data);
         this.handlers.forEach((h) => h(event));
       } catch {}
     };
