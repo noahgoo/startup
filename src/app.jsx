@@ -15,6 +15,7 @@ import { TakeQuiz } from "./take-quiz/take-quiz";
 import { Login } from "./login/login";
 import { Toast } from "./components/toast";
 import { Button } from "react-bootstrap";
+import { FinishedQuizNotifier } from "./components/quizFinishedNotifier";
 
 function Header() {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -163,6 +164,15 @@ function Header() {
 }
 
 export default function App() {
+  const [toastMsg, setToastMsg] = React.useState(null);
+
+  React.useEffect(() => {
+    const notifier = new FinishedQuizNotifier();
+    notifier.handlers.push((event) => {
+      setToastMsg(event.user.split("@")[0]);
+    });
+  }, []);
+
   return (
     <BrowserRouter>
       <div className="bg-gradient-to-br from-slate-200 to-slate-50 min-h-screen flex flex-col">
@@ -179,7 +189,7 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Routes>
 
-        <Toast />
+        <Toast msg={toastMsg} />
 
         <footer className="py-6 px-4 border-t border-slate-700 text-center text-slate-400 text-sm">
           <p className="mb-2">Developed by Noah Goo</p>
