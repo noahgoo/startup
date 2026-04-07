@@ -102,3 +102,11 @@ Below is a simple sequence diagram for completing a quiz or editing/creating a q
 - [x] Added connection to database (database.js).
 - [x] User data and credentials is now stored in MongoDB.
 - [x] Quiz data is also stored in MongoDB.
+
+# WebSocket
+
+- [x] Completed all prerequisites (Simon deployed, commits)
+- [x] Backend listens for websocket connection (peerProxy.js)
+- [x] Frontend makes websocket connection (toastNotifier.js)
+- [x] Data is sent over websocket (toastNotifier.js, take-quiz.jsx)
+- [x] WebSocket displayed as toast notification (toast.jsx, app.jsx)
