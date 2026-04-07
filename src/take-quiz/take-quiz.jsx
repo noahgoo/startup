@@ -2,6 +2,7 @@ import React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { TestQuestion } from "../components/testQuestion.jsx";
 import { apiFetch } from "../components/api.js";
+import { notifier } from "../components/toastNotifer";
 
 export function TakeQuiz() {
   const navigate = useNavigate();
@@ -17,6 +18,14 @@ export function TakeQuiz() {
     activeQuestions.length,
   );
   const [randomQuote, setRandomQuote] = React.useState(null);
+  const [userEmail, setUserEmail] = React.useState(null);
+
+  // Get current user
+  React.useEffect(() => {
+    fetch("/api/auth/me")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => setUserEmail(data?.email ?? null));
+  }, []);
 
   // Get quiz info
   React.useEffect(() => {
@@ -147,6 +156,7 @@ export function TakeQuiz() {
             setScore(score + 1);
             if (currentIndex + 1 >= questionTotal) {
               setFinished(true);
+              notifier.send({ user: userEmail });
             } else {
               setCurrentIndex(currentIndex + 1);
             }
@@ -159,6 +169,7 @@ export function TakeQuiz() {
             ]);
             if (currentIndex + 1 >= questionTotal) {
               setFinished(true);
+              notifier.send({ user: userEmail });
             } else {
               setCurrentIndex(currentIndex + 1);
             }
