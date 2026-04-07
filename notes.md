@@ -64,3 +64,7 @@
 # Database
 
 - You can use a dbConfig.json file that stores the info to access you cluster on MongoDB
+
+# WebSocket
+
+- WebSocket allows client and server to reliably communicate both ways.
