@@ -8,7 +8,6 @@ class FinishedQuizNotifier {
       `${protocol}://${window.location.hostname}:${port}/ws`,
     );
 
-    // receive
     this.socket.onmessage = async (msg) => {
       try {
         const event = JSON.parse(msg.data);
@@ -16,6 +15,14 @@ class FinishedQuizNotifier {
       } catch {}
     };
   }
+
+  send(msg) {
+    if (this.socket.readyState === WebSocket.OPEN) {
+      this.socket.send(JSON.stringify(msg));
+    } else {
+      this.socket.addEventListener("open", () => this.socket.send(JSON.stringify(msg)), { once: true });
+    }
+  }
 }
 
-export { FinishedQuizNotifier };
+export const notifier = new FinishedQuizNotifier();
