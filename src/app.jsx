@@ -15,7 +15,7 @@ import { TakeQuiz } from "./take-quiz/take-quiz";
 import { Login } from "./login/login";
 import { Toast } from "./components/toast";
 import { Button } from "react-bootstrap";
-import { FinishedQuizNotifier } from "./components/toastNotifer";
+import { notifier } from "./components/toastNotifer";
 
 function Header() {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -167,9 +167,8 @@ export default function App() {
   const [toastMsg, setToastMsg] = React.useState(null);
 
   React.useEffect(() => {
-    const notifier = new FinishedQuizNotifier();
     notifier.handlers.push((event) => {
-      setToastMsg(event.user.split("@")[0]);
+      setToastMsg({ user: event.user.split("@")[0], id: Date.now() });
     });
   }, []);
 
